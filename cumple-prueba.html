@@ -1674,7 +1674,7 @@ function start(DATA){
 @keyframes cuFl{from{opacity:.75}to{opacity:0}}
 #cumple .cx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:7;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
 #cuFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.cu-in{position:relative;z-index:2;width:100%;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 48px) 16px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;height:100%;overflow-y:auto}
+.cu-in{position:relative;z-index:2;width:100%;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) 16px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;height:100%;overflow-y:auto}
 .cu-foto{width:136px;height:136px;border-radius:50%;padding:5px;background:repeating-linear-gradient(90deg,#f5c400 0 12px,#141414 12px 24px);flex:none;animation:cuLatido 2.4s ease-in-out infinite}
 .cu-foto>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#222;color:#bbb;font-size:13px;font-weight:600}
 @keyframes cuLatido{50%{transform:scale(1.04)}}
@@ -1710,9 +1710,8 @@ function start(DATA){
   <canvas id="cuFx"></canvas>
   <button class="cx" id="cuX" aria-label="Cerrar">✕</button>
   <div class="cu-in">
-    <div class="cu-foto"><div id="cuFotoPh">Foto de Alecs</div></div>
     <h2 class="cu-tit">¡Feliz cumple<em>ALECS!</em></h2>
-    <p class="cu-sub"><b>Gracias por seguirnos allá donde vamos</b>, partido a partido. Eres el mayor fan del Barajas y este gol va por ti. 💛🖤</p>
+    <p class="cu-sub">Gracias por seguirnos allá donde vamos, llueva o haga frío. Eres el mejor fan que podíamos tener 💛🖤<br><b>Sé que lo vas a celebrar como es debido 😏🥳</b></p>
     <div class="cu-campo"><canvas id="cuPix" width="160" height="96"></canvas></div>
     <button class="cu-btn" id="cuMas">🎆 ¡Más fuegos!</button>
     <button id="cuMega" hidden><span id="cuMegaTxt">¡¡MÁS FUEGOS!!</span><i class="barra"></i></button>
