@@ -1665,9 +1665,9 @@ function start(DATA){
 .cumple-ban{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:18px;text-align:left;
   background:repeating-linear-gradient(115deg,#f5c400 0 14px,#ffd84a 14px 28px);color:#141414;box-shadow:0 6px 18px rgba(245,196,0,.25);position:relative;overflow:hidden}
 .cumple-ban .cb-ico{font-size:30px;flex:none;animation:cbBote 1.2s ease-in-out infinite}
-.cumple-ban b{display:block;font:800 19px var(--round)}
-.cumple-ban span{font-size:13px;font-weight:600;opacity:.8}
-.cumple-ban .cb-go{margin-left:auto;font:800 22px var(--round)}
+.cumple-ban b{display:block;font:15px/1.3 "Pixel",monospace}
+.cumple-ban span{display:block;margin-top:5px;font:9px/1.3 "Pixel",monospace;opacity:.85}
+.cumple-ban .cb-go{margin-left:auto;font:18px "Pixel",monospace;opacity:1}
 @keyframes cbBote{50%{transform:translateY(-4px) rotate(-8deg)}}
 #cumple{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 20%,#2a2410,#0c0c0d 70%);color:#fff;overflow:hidden}
 #cumple[hidden]{display:none!important}
@@ -1731,7 +1731,7 @@ function start(DATA){
   const $=id=>document.getElementById(id);
   const home=$("p-home");
   const ban=document.createElement("button");ban.className="cumple-ban";
-  ban.innerHTML='<span class="cb-ico">🎂</span><div><b>Cumple Alecs</b><span>¡Hoy es su día! Toca aquí</span></div><span class="cb-go">›</span>';
+  ban.innerHTML='<span class="cb-ico">🎂</span><div><b>CUMPLE ALECS</b><span>EVENTO ESPECIAL</span></div><span class="cb-go">›</span>';
   home.insertBefore(ban,home.firstChild);
 
   const ov=$("cumple"),fx=$("cuFx"),fc=fx.getContext("2d");
