@@ -1685,13 +1685,13 @@ function start(DATA){
 .cu-campo{width:100%;flex:none;border-radius:12px;overflow:hidden;border:3px solid #141414;box-shadow:0 0 0 3px #f5c400,0 10px 30px rgba(0,0,0,.5);background:#0c1330}
 .cu-campo canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .cu-btn{height:46px;padding:0 22px;border-radius:14px;background:#f5c400;color:#111;font-weight:800;font-size:16px;flex:none}
-#cuMega{--n:0;position:relative;flex:none;width:100%;max-width:340px;height:70px;border-radius:20px;font:900 25px var(--round);letter-spacing:.03em;color:#fff;
+#cuMega{--n:0;position:relative;flex:none;width:100%;max-width:340px;height:70px;border-radius:20px;white-space:nowrap;font:900 clamp(15px,4.4vw,18px) var(--round);letter-spacing:0;color:#fff;
   background:linear-gradient(90deg,#ff2d55,#ff7a00,#f5c400);text-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden;
   box-shadow:0 0 calc(12px + 50px*var(--n)) rgba(255,150,0,calc(.45 + .5*var(--n))),inset 0 -5px 0 rgba(0,0,0,.22);
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .08s,box-shadow .15s}
 #cuMega[hidden]{display:none}
 #cuMega:not(.on){animation:cuBtnLat 1s ease-in-out infinite}
-#cuMega.pop{animation:cuPop .5s cubic-bezier(.3,1.6,.5,1)}
+#cuMega.cu-aparece{animation:cuPop .5s cubic-bezier(.3,1.6,.5,1)}
 #cuMega.on{transform:scale(.93) translateY(3px);box-shadow:0 0 calc(12px + 60px*var(--n)) rgba(255,150,0,calc(.5 + .5*var(--n))),inset 0 4px 0 rgba(0,0,0,.25);animation:cuTiembla .07s linear infinite}
 #cuMega .barra{position:absolute;left:0;bottom:0;height:7px;width:calc(var(--n)*100%);background:#fff;opacity:.9;border-radius:0 4px 4px 0}
 @keyframes cuBtnLat{50%{transform:scale(1.04)}}
@@ -1711,10 +1711,10 @@ function start(DATA){
   <button class="cx" id="cuX" aria-label="Cerrar">✕</button>
   <div class="cu-in">
     <h2 class="cu-tit">¡Feliz cumple<em>ALECS!</em></h2>
-    <p class="cu-sub">Gracias por seguirnos allá donde vamos, llueva o haga frío. Eres el mejor fan que podíamos tener 💛🖤<br><b>Sé que lo vas a celebrar como es debido 😏🥳</b></p>
+    <p class="cu-sub">Gracias por seguirnos allá donde vamos, llueva o haga frío. Eres el mayor hooligan del Barajas 💛🖤<br><b>Sé que lo vas a celebrar como es debido 🤠</b></p>
     <div class="cu-campo"><canvas id="cuPix" width="160" height="96"></canvas></div>
     <button class="cu-btn" id="cuMas">🎆 ¡Más fuegos!</button>
-    <button id="cuMega" hidden><span id="cuMegaTxt">¡¡MÁS FUEGOS!!</span><i class="barra"></i></button>
+    <button id="cuMega" hidden><span id="cuMegaTxt">MAAASSS FUEGOOOOOSSS 👹🔥🎇🧨</span><i class="barra"></i></button>
     <div class="cu-pista" id="cuPista" hidden>Mantén pulsado 🔥</div>
   </div>
 </div>
@@ -1779,7 +1779,7 @@ function start(DATA){
   const mega=$("cuMega"),megaTxt=$("cuMegaTxt");
   let nivel=0,pulsando=false,ultimo=0,traca=false;
   function soltar(){pulsando=false;mega.classList.remove("on")}
-  mega.addEventListener("pointerdown",e=>{e.preventDefault();pulsando=true;mega.classList.remove("pop");mega.classList.add("on");
+  mega.addEventListener("pointerdown",e=>{e.preventDefault();pulsando=true;mega.classList.remove("cu-aparece");mega.classList.add("on");
     try{mega.setPointerCapture(e.pointerId)}catch(_){}navigator.vibrate&&navigator.vibrate(20);cohete(1+nivel)});
   ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>mega.addEventListener(ev,soltar));
   mega.addEventListener("contextmenu",e=>e.preventDefault());
@@ -1798,7 +1798,7 @@ function start(DATA){
     }else nivel=Math.max(0,nivel-.012);
     if(nivel<.4)traca=false;
     mega.style.setProperty("--n",nivel.toFixed(3));
-    const txt=nivel<.3?"¡¡MÁS FUEGOS!!":nivel<.62?"¡¡¡MÁS Y MÁS!!!":nivel<.97?"¡¡¡MÁÁÁÁS!!!":"¡¡¡A TOPE!!! 🔥";
+    const txt=nivel<.3?"MAAASSS FUEGOOOOOSSS 👹🔥🎇🧨":nivel<.62?"¡¡¡MÁS Y MÁS!!!":nivel<.97?"¡¡¡MÁÁÁÁS!!!":"¡¡¡A TOPE!!! 🔥";
     if(megaTxt.textContent!==txt)megaTxt.textContent=txt;
   }
 
@@ -1997,7 +1997,7 @@ function start(DATA){
   function cerrar(){ov.hidden=true;corriendo=false;soltar();cancelAnimationFrame(raf);parts=[];cohetes=[];ov.querySelectorAll(".globo").forEach(g=>g.remove())}
   ban.onclick=abrir;$("cuX").onclick=cerrar;
   $("cuMas").onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>cohete(1.1),i*160);for(let i=0;i<5;i++)setTimeout(globo,i*110);
-    if(mega.hidden){mega.hidden=false;$("cuPista").hidden=false;mega.classList.add("pop");setTimeout(()=>mega.scrollIntoView({behavior:"smooth",block:"nearest"}),100)}};
+    if(mega.hidden){mega.hidden=false;$("cuPista").hidden=false;mega.classList.add("cu-aparece");setTimeout(()=>mega.scrollIntoView({behavior:"smooth",block:"nearest"}),100)}};
   addEventListener("resize",()=>{if(corriendo)tam()});
   ov.addEventListener("click",e=>{if(e.target.closest("button"))return;const d=D();explotar(e.clientX*d,e.clientY*d,1)});
 })();
