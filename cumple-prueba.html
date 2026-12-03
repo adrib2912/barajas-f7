@@ -1863,7 +1863,8 @@ function start(DATA){
   const rnd=(i=>()=>(i=(i*9301+49297)%233280)/233280)(7);
   const ESTR=[...Array(16)].map(()=>({x:rnd()*160|0,y:rnd()*12|0,f:rnd()*3}));
   const PIELES=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],ROPA=["#f5c400","#141414","#f5c400","#ffffff","#f5c400","#141414","#e03131","#4dabf7"];
-  const FANS=[];[16,22,28].forEach((y,r)=>{for(let x=1+(r%2)*2;x<158;x+=4){if(r===1&&x>62&&x<96)continue;
+  const PANC1="I ♥ ALECS",PANC2="ALECS QUIERO TU CAMISETA",P1W=ancho(PANC1)+6,P2W=ancho(PANC2)+6,P1X=8,P2X=158-P2W;
+  const FANS=[];[16,22,28].forEach((y,r)=>{for(let x=1+(r%2)*2;x<158;x+=4){if(r===1&&x>P1X-3&&x<P1X+P1W+1)continue;if(r===2&&x>P2X-3&&x<P2X+P2W+1)continue;
     FANS.push({x,y,c:ROPA[rnd()*ROPA.length|0],p:PIELES[rnd()*PIELES.length|0],ph:rnd(),flag:rnd()<.1})}});
   const LED="FELIZ CUMPLE ALECS ♥ GRACIAS POR SEGUIRNOS ALLÁ DONDE VAMOS ★ VAMOS BARAJAS ★ ",LEDW=ancho(LED)+1;
 
@@ -1882,8 +1883,10 @@ function start(DATA){
         for(let i=0;i<4;i++)P(f.x+4+i,f.y-5+sal+(w&&i>1?1:0),1,3,i%2?"#141414":"#f5c400")}
     }
     const ps=gol?((k/160|0)%2?-1:0):0;
-    P(64,19+ps,1,9,"#b8b8b8");P(94,19+ps,1,9,"#b8b8b8");P(65,20+ps,29,7,"#ffffff");P(65,20+ps,29,1,"#f5c400");P(65,26+ps,29,1,"#f5c400");
-    texto("ALECS",67,21+ps,1,"#141414");texto("♥",87,21+ps,1,"#e03131");
+    const pancarta=(x,y,w,txt,fondo,letra,borde,sal)=>{P(x-1,y-1+sal,1,11,"#b8b8b8");P(x+w,y-1+sal,1,11,"#b8b8b8");P(x,y+sal,w,9,fondo);P(x,y+sal,w,1,borde);P(x,y+8+sal,w,1,borde);
+      let cx=x+3;for(const ch of txt){texto(ch,cx,y+2+sal,1,ch==="♥"?"#e03131":letra);cx+=ancho(ch)+1}};
+    pancarta(P1X,18,P1W,PANC1,"#ffffff","#141414","#f5c400",ps);
+    pancarta(P2X,26,P2W,PANC2,"#ffffff","#141414","#e03131",gol?((k/160|0)%2?0:-1):0);
     P(0,35,PW,8,"#070707");P(0,35,PW,1,"#2a2a2a");P(0,42,PW,1,"#2a2a2a");
     px.save();px.beginPath();px.rect(0,36,PW,6);px.clip();
     const off=(t/32)%LEDW;texto(LED,-off,37,1,"#f5c400");texto(LED,-off+LEDW,37,1,"#f5c400");px.restore();
@@ -1903,14 +1906,14 @@ function start(DATA){
     sombra(140,3)}
 
   /* Guion de la animación (ms) */
-  const CICLO=12500,TOQ=["pie","pie","rodilla","rodilla","cabeza","cabeza","rodilla","pie","pie"],DT=480;
+  const CICLO=12500,TOQ=["pie","rodilla","cabeza","rodilla","pie"],DT=480,SALTO=1920,CICLO2=CICLO-SALTO;
   const X0=22,Y0=PIE-18;
   const contacto=tp=>tp==="pie"?{x:X0+9,y:Y0+11}:tp==="rodilla"?{x:X0+8,y:Y0+8}:{x:X0+3,y:Y0-6};
   let confeti=[],golLanzado=false,polvo=[];
 
   function pix(t){
-    const k=t%CICLO;
-    if(k<200){confeti=[];golLanzado=false;polvo=[]}
+    const k0=t%CICLO2,k=k0<TOQ.length*DT?k0:k0+SALTO;
+    if(k0<200){confeti=[];golLanzado=false;polvo=[]}
     const gol=k>=7180;
     const tb=k>=7180&&k<7600;px.setTransform(1,0,0,1,tb?(Math.random()*3|0)-1:0,tb?(Math.random()*3|0)-1:0);
     escenario(t,k,gol);
