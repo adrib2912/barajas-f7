@@ -1673,8 +1673,9 @@ function start(DATA){
 #cumple.flash::after{content:"";position:absolute;inset:0;background:#fff;z-index:6;pointer-events:none;animation:cuFl .6s forwards}
 @keyframes cuFl{from{opacity:.75}to{opacity:0}}
 #cumple .cx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:7;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
+#cuAvion{position:absolute;left:0;top:env(safe-area-inset-top);width:330px;height:70px;z-index:4;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;will-change:transform;visibility:hidden}
 #cuFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.cu-in{position:relative;z-index:2;width:100%;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 64px) 16px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;height:100%;overflow-y:auto}
+.cu-in{position:relative;z-index:2;width:100%;max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 82px) 16px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;height:100%;overflow-y:auto}
 .cu-foto{width:136px;height:136px;border-radius:50%;padding:5px;background:repeating-linear-gradient(90deg,#f5c400 0 12px,#141414 12px 24px);flex:none;animation:cuLatido 2.4s ease-in-out infinite}
 .cu-foto>*{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#222;color:#bbb;font-size:13px;font-weight:600}
 @keyframes cuLatido{50%{transform:scale(1.04)}}
@@ -1685,15 +1686,15 @@ function start(DATA){
 .cu-campo{width:100%;flex:none;border-radius:12px;overflow:hidden;border:3px solid #141414;box-shadow:0 0 0 3px #f5c400,0 10px 30px rgba(0,0,0,.5);background:#0c1330}
 .cu-campo canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 .cu-btn{height:46px;padding:0 22px;border-radius:14px;background:#f5c400;color:#111;font-weight:800;font-size:16px;flex:none}
-#cuMega{--n:0;position:relative;flex:none;width:100%;max-width:340px;height:70px;border-radius:20px;white-space:nowrap;font:900 clamp(15px,4.4vw,18px) var(--round);letter-spacing:0;color:#fff;
-  background:linear-gradient(90deg,#ff2d55,#ff7a00,#f5c400);text-shadow:0 2px 0 rgba(0,0,0,.35);overflow:hidden;
-  box-shadow:0 0 calc(12px + 50px*var(--n)) rgba(255,150,0,calc(.45 + .5*var(--n))),inset 0 -5px 0 rgba(0,0,0,.22);
+#cuMega{--n:0;position:relative;flex:none;width:100%;max-width:340px;height:70px;border-radius:20px;white-space:nowrap;font:900 clamp(15px,4.4vw,18px) var(--round);letter-spacing:0;color:#141414;
+  background:repeating-linear-gradient(115deg,#f5c400 0 18px,#ffd84a 18px 36px);border:3px solid #141414;overflow:hidden;
+  box-shadow:0 0 calc(12px + 50px*var(--n)) rgba(245,196,0,calc(.45 + .5*var(--n))),inset 0 -5px 0 rgba(0,0,0,.22);
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .08s,box-shadow .15s}
 #cuMega[hidden]{display:none}
 #cuMega:not(.on){animation:cuBtnLat 1s ease-in-out infinite}
 #cuMega.cu-aparece{animation:cuPop .5s cubic-bezier(.3,1.6,.5,1)}
-#cuMega.on{transform:scale(.93) translateY(3px);box-shadow:0 0 calc(12px + 60px*var(--n)) rgba(255,150,0,calc(.5 + .5*var(--n))),inset 0 4px 0 rgba(0,0,0,.25);animation:cuTiembla .07s linear infinite}
-#cuMega .barra{position:absolute;left:0;bottom:0;height:7px;width:calc(var(--n)*100%);background:#fff;opacity:.9;border-radius:0 4px 4px 0}
+#cuMega.on{transform:scale(.93) translateY(3px);box-shadow:0 0 calc(12px + 60px*var(--n)) rgba(245,196,0,calc(.5 + .5*var(--n))),inset 0 4px 0 rgba(0,0,0,.25);animation:cuTiembla .07s linear infinite}
+#cuMega .barra{position:absolute;left:0;bottom:0;height:7px;width:calc(var(--n)*100%);background:#141414;opacity:.9;border-radius:0 4px 4px 0}
 @keyframes cuBtnLat{50%{transform:scale(1.04)}}
 @keyframes cuPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes cuTiembla{25%{translate:calc(-1px - 4px*var(--n)) calc(1px*var(--n))}75%{translate:calc(1px + 4px*var(--n)) calc(-1px*var(--n))}}
@@ -1708,10 +1709,11 @@ function start(DATA){
 
 <div id="cumple" hidden role="dialog" aria-label="Cumpleaños de Alecs">
   <canvas id="cuFx"></canvas>
+  <canvas id="cuAvion" width="132" height="28"></canvas>
   <button class="cx" id="cuX" aria-label="Cerrar">✕</button>
   <div class="cu-in">
     <h2 class="cu-tit">¡Feliz cumple<em>ALECS!</em></h2>
-    <p class="cu-sub">Gracias por seguirnos allá donde vamos, llueva o haga frío. Eres el mayor hooligan del Barajas 💛🖤<br><b>Sé que lo vas a celebrar como es debido 🤠</b></p>
+    <p class="cu-sub">Gracias por seguirnos allá donde vamos, llueva, haga frío o no seamos capaces de tirar a puerta 😂. Eres el mayor hooligan del Barajas 💛🖤<br><b>Sé que lo vas a celebrar como es debido 🤠</b></p>
     <div class="cu-campo"><canvas id="cuPix" width="160" height="96"></canvas></div>
     <button class="cu-btn" id="cuMas">🎆 ¡Más fuegos!</button>
     <button id="cuMega" hidden><span id="cuMegaTxt">MAAASSS FUEGOOOOOSSS 👹🔥🎇🧨</span><i class="barra"></i></button>
@@ -1734,7 +1736,7 @@ function start(DATA){
   let corriendo=false,raf=0,tGlobo=0,tFuego=0;
 
   /* ================= GLOBOS ================= */
-  const COL=["#f5c400","#141414","#ff4d6d","#4dabf7","#51cf66","#ffffff","#f5c400"];
+  const COL=["#f5c400","#141414","#ffd21f","#1c1c1c"];
   function globo(){const g=document.createElement("div");g.className="globo";const c=COL[Math.random()*COL.length|0];
     g.style.background=c;g.style.borderBottomColor=c;g.style.left=(Math.random()*92)+"%";
     const s=.7+Math.random()*.6;g.style.width=46*s+"px";g.style.height=58*s+"px";
@@ -1743,7 +1745,7 @@ function start(DATA){
 
   /* ================= FUEGOS ARTIFICIALES ================= */
   let parts=[],cohetes=[];
-  const PAL=[["#f5c400","#fff3b0"],["#ffffff","#f5c400"],["#ff4d6d","#ffd6de"],["#4dabf7","#d0ebff"],["#51cf66","#d3f9d8"],["#ffa94d","#fff4e6"],["#cc5de8","#f3d9fa"]];
+  const PAL=[["#f5c400","#fff3b0"],["#ffffff","#f5c400"],["#f5c400","#f5c400"],["#ffd84a","#ffffff"],["#e0a800","#f5c400"]];
   const D=()=>devicePixelRatio||1;
   function tam(){fx.width=innerWidth*D();fx.height=innerHeight*D()}
   function cohete(f=1,x){const d=D(),W=fx.width,H=fx.height,G=.12*d,ty=H*(.1+Math.random()*.35);
@@ -1861,7 +1863,7 @@ function start(DATA){
   /* Escenario fijo: estrellas y público */
   const rnd=(i=>()=>(i=(i*9301+49297)%233280)/233280)(7);
   const ESTR=[...Array(16)].map(()=>({x:rnd()*160|0,y:rnd()*12|0,f:rnd()*3}));
-  const PIELES=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],ROPA=["#f5c400","#141414","#f5c400","#ffffff","#f5c400","#141414","#e03131","#4dabf7"];
+  const PIELES=["#f1c27d","#e0ac69","#c68642","#8d5524","#ffdbac"],ROPA=["#f5c400","#141414","#f5c400","#ffffff","#f5c400","#141414","#ffd84a","#2a2a2a"];
   const PANC1="I ♥ ALECS",PANC2="ALECS QUIERO TU CAMISETA",P1W=ancho(PANC1)+6,P2W=ancho(PANC2)+6,P1X=8,P2X=158-P2W;
   const FANS=[];[16,22,28].forEach((y,r)=>{for(let x=1+(r%2)*2;x<158;x+=4){if(r===1&&x>P1X-3&&x<P1X+P1W+1)continue;if(r===2&&x>P2X-3&&x<P2X+P2W+1)continue;
     FANS.push({x,y,c:ROPA[rnd()*ROPA.length|0],p:PIELES[rnd()*PIELES.length|0],ph:rnd(),flag:rnd()<.1})}});
@@ -1886,6 +1888,12 @@ function start(DATA){
       let cx=x+3;for(const ch of txt){texto(ch,cx,y+2+sal,1,ch==="♥"?"#e03131":letra);cx+=ancho(ch)+1}};
     pancarta(P1X,18,P1W,PANC1,"#ffffff","#141414","#f5c400",ps);
     pancarta(P2X,26,P2W,PANC2,"#ffffff","#141414","#e03131",gol?((k/160|0)%2?0:-1):0);
+    /* cartel "GOL DE OSASUNA": lo levanta cada pocos segundos */
+    {const c=t%7000,sube=c<2600?0:c<2900?(c-2600)/300:c<6200?1:c>6500?0:1-(c-6200)/300;
+     if(sube>0){const ow=ancho("GOL DE OSASUNA")+6,ox=96,oy=Math.round(23-sube*9)+((t/200|0)%2&&sube===1?-1:0);
+       px.save();px.beginPath();px.rect(0,0,PW,26);px.clip();
+       P(ox+ow/2|0,oy+8,1,6,"#b8b8b8");P(ox,oy,ow,9,"#d0021b");P(ox,oy,ow,1,"#0a1f44");P(ox,oy+8,ow,1,"#0a1f44");
+       texto("GOL DE OSASUNA",ox+3,oy+2,1,"#ffffff");px.restore()}}
     P(0,35,PW,8,"#070707");P(0,35,PW,1,"#2a2a2a");P(0,42,PW,1,"#2a2a2a");
     px.save();px.beginPath();px.rect(0,36,PW,6);px.clip();
     const off=(t/32)%LEDW;texto(LED,-off,37,1,"#f5c400");texto(LED,-off+LEDW,37,1,"#f5c400");px.restore();
@@ -1972,7 +1980,7 @@ function start(DATA){
 
     if(gol){
       if(!golLanzado){golLanzado=true;
-        for(let i=0;i<130;i++)confeti.push({x:Math.random()*PW,y:-Math.random()*40,vx:(Math.random()-.5)*.4,vy:.35+Math.random()*.5,c:["#f5c400","#141414","#ffffff","#e03131","#4dabf7"][i%5],w:Math.random()<.5?2:1});
+        for(let i=0;i<130;i++)confeti.push({x:Math.random()*PW,y:-Math.random()*40,vx:(Math.random()-.5)*.4,vy:.35+Math.random()*.5,c:["#f5c400","#141414","#ffffff","#f5c400","#141414"][i%5],w:Math.random()<.5?2:1});
         const r=pc.getBoundingClientRect(),d=D();
         explotar((r.left+r.width*.9)*d,(r.top+r.height*.5)*d,1.4);explotar((r.left+r.width*.3)*d,r.top*d,1.2,"corazon");
       }
@@ -1985,16 +1993,52 @@ function start(DATA){
     px.setTransform(1,0,0,1,0,0);
   }
 
+  /* ================= AVIONETA CON PANCARTA ================= */
+  const av=$("cuAvion"),ac=av.getContext("2d"),AW=132,AH=28;
+  const AP=(x,y,w,h,c)=>{ac.fillStyle=c;ac.fillRect(Math.round(x),Math.round(y),w,h)};
+  const CARA=["...#####...",".##.....##.",".#.......#.","#.##...##.#","#...#.#...#","#..#...#..#","#.........#","#...###...#",".#.#...#.#.",".##.....##.","...#####..."];
+  /* pancarta pre-dibujada para poder ondearla por columnas */
+  const ban2=document.createElement("canvas"),bt="FELICITAD A ALECS",BW=ancho(bt)+22;ban2.width=BW;ban2.height=15;
+  {const b=ban2.getContext("2d"),Q=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(x,y,w,h)};
+   Q(0,0,BW,15,"#141414");Q(1,1,BW-2,13,"#f5c400");
+   let cx=3;for(const ch of bt){const g=glifo(ch),w=g.length/5;for(let j=0;j<5;j++)for(let i=0;i<w;i++)if(g[j*w+i]==="1")Q(cx+i,5+j,1,1,"#141414");cx+=w+1}
+   const fx0=BW-15;CARA.forEach((r,j)=>[...r].forEach((v,i)=>{const dentro=Math.abs(i-5)+Math.abs(j-5)<7&&(i-5)**2+(j-5)**2<26;
+     if(v==="#")Q(fx0+i,2+j,1,1,"#141414");else if(dentro)Q(fx0+i,2+j,1,1,"#ff6a3d")}));
+   Q(fx0+2,2+6,1,1,"#ff3b30");Q(fx0+8,2+6,1,1,"#ff3b30")}
+  function dibujaAvion(t){
+    ac.clearRect(0,0,AW,AH);
+    const y=8,Y="#f5c400",K="#141414";
+    if((t/45|0)%2)AP(0,y,1,13,"#d9d9d9");else AP(0,y+5,1,3,"#d9d9d9");   // hélice
+    AP(1,y+4,2,5,K);                                                     // morro
+    AP(3,y+3,24,7,Y);AP(3,y+3,24,1,"#ffe066");AP(3,y+9,24,1,"#d4a900");  // fuselaje
+    AP(27,y+4,3,5,Y);AP(30,y+5,2,3,Y);
+    for(let i=8;i<27;i+=5)AP(i,y+3,2,7,K);                               // rayas
+    AP(9,y,7,3,K);AP(10,y+1,5,2,"#bde0ff");AP(12,y+1,2,2,"#f2c9a4");     // cabina y piloto
+    AP(10,y+8,12,2,K);AP(13,y+11,2,2,K);AP(19,y+11,2,2,K);AP(13,y+10,1,1,"#555");AP(20,y+10,1,1,"#555"); // ala y ruedas
+    AP(26,y-4,5,1,K);AP(26,y-3,5,6,Y);AP(27,y-2,3,1,K);AP(25,y+6,8,2,K); // cola
+    for(let i=33;i<41;i++)if(i%2)AP(i,y+5+Math.round((i-33)/3),1,1,"#e6e6e6"); // cuerda
+    const bx=41,by=y+1;
+    const d1=Math.round(Math.sin(t/260)),d2=Math.round(Math.sin(t/260+1.4)*1.5);ac.drawImage(ban2,0,0,BW-3,15,bx,by+d1,BW-3,15);ac.drawImage(ban2,BW-3,0,3,15,bx+BW-3,by+d2,3,15)
+  }
+  let avIni=null;
+  function avion(t){
+    if(avIni===null)avIni=t+1200;
+    const f=(t-avIni)%16000,DUR=9000;
+    if(t<avIni||f>DUR){av.style.visibility="hidden";return}
+    const W=av.offsetWidth||330,x=innerWidth-(f/DUR)*(innerWidth+W),y=6+Math.sin(f/500)*4;
+    av.style.visibility="visible";av.style.transform=`translate(${x}px,${y}px)`;dibujaAvion(t);
+  }
+
   /* ================= BUCLE ================= */
   function bucle(t){
     if(!corriendo)return;
     pintaFx();megaTick(t);
     if(t-tGlobo>1500){tGlobo=t;globo()}
     if(t-tFuego>1500){tFuego=t;cohete()}
-    pix(t);
+    pix(t);avion(t);
     raf=requestAnimationFrame(bucle)}
-  function abrir(){ov.hidden=false;corriendo=true;tam();for(let i=0;i<6;i++)setTimeout(globo,i*150);for(let i=0;i<3;i++)setTimeout(cohete,i*300);raf=requestAnimationFrame(bucle)}
-  function cerrar(){ov.hidden=true;corriendo=false;soltar();cancelAnimationFrame(raf);parts=[];cohetes=[];ov.querySelectorAll(".globo").forEach(g=>g.remove())}
+  function abrir(){avIni=null;ov.hidden=false;corriendo=true;tam();for(let i=0;i<6;i++)setTimeout(globo,i*150);for(let i=0;i<3;i++)setTimeout(cohete,i*300);raf=requestAnimationFrame(bucle)}
+  function cerrar(){av.style.visibility="hidden";ov.hidden=true;corriendo=false;soltar();cancelAnimationFrame(raf);parts=[];cohetes=[];ov.querySelectorAll(".globo").forEach(g=>g.remove())}
   ban.onclick=abrir;$("cuX").onclick=cerrar;
   $("cuMas").onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>cohete(1.1),i*160);for(let i=0;i<5;i++)setTimeout(globo,i*110);
     if(mega.hidden){mega.hidden=false;$("cuPista").hidden=false;mega.classList.add("cu-aparece");setTimeout(()=>mega.scrollIntoView({behavior:"smooth",block:"nearest"}),100)}};
