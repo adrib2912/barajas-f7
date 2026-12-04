@@ -502,7 +502,7 @@ if (ok && (!RAPIDA || faltaAnterior || !tablas.length)) {
             if (p.g[0] > p.g[1]) { H.g++; A.p++; H.pts += 3 } else if (p.g[0] < p.g[1]) { A.g++; H.p++; A.pts += 3 } else { H.e++; A.e++; H.pts++; A.pts++ } }));
           filas = Object.values(S); fuente = "calculada";
         }
-        filas.sort((a, b) => b.pts - a.pts || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf);
+        if (fuente === "calculada") filas.sort((a, b) => b.pts - a.pts || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf); // la oficial se deja en el orden de la RFFM
         nuevas.push({ v: 2, temporada: x.temporada, grupo: x.grupo, fuente, filas, escudos });
         console.log(`Tabla ${x.temporada} ${x.grupo}: ${filas.length} equipos (${fuente}), ${Object.keys(escudos).length} escudos`);
       } catch (e) { console.error(`Tabla ${x.temporada} ${x.grupo}:`, e.message.split("\n")[0]); }
