@@ -1003,7 +1003,7 @@ function start(DATA){
   try{const a=JSON.parse(localStorage.getItem("upAct")||"null");if(a&&clave()&&Date.now()-a.t0<15*60e3)setTimeout(actualizar,300);else localStorage.removeItem("upAct")}catch(e){}
   /* Resultados provisionales (metidos a mano hasta que la RFFM publica el oficial; el oficial siempre manda) */
   let LOCALPV={};try{LOCALPV=JSON.parse(localStorage.getItem("provLocal")||"{}")}catch(e){}
-  const PV={...(DATA.prov||{})};
+  const PV={...(DATA.deducidos||{}),...(DATA.prov||{})};  /* deducidos: la RFFM ya los ha sumado a la clasificación pero aún no tienen marcador */
   Object.entries(LOCALPV).forEach(([k,x])=>{if(Date.now()-x.t>15*60e3)return;if(x.v)PV[k]=x.v;else delete PV[k]});
   const PROV=new Set();
   DATA.jornadas.forEach(([j,,ms])=>ms.forEach(m=>{const k=j+"|"+m[0]+"|"+m[1];if(!m[2]&&PV[k]){m[2]=PV[k].slice(0,2);PROV.add(k)}}));

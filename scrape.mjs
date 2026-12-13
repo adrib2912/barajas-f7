@@ -2,6 +2,7 @@
 // y guarda los datos en data.json. Si algo sale raro, NO toca data.json
 // y deja pistas en la carpeta debug/ para poder arreglarlo.
 import { chromium } from "playwright";
+import { deducir } from "./deducir.mjs";
 import fs from "node:fs";
 import { escribirCalendario } from "./ics.mjs";
 
@@ -564,10 +565,22 @@ fs.writeFileSync(`${DEBUG}/api.json`, JSON.stringify(api.slice(0, 40), null, 1).
 await browser.close();
 
 if (ok) {
+  const jsJ = jornadas.map((j) => [j.j, j.fecha, j.partidos.map((p) => [p.local, p.visit, p.g, p.acta]), j.descansa]);
+  // Marcadores que la RFFM ya ha sumado a la clasificación pero aún no ha puesto en el calendario
+  let ded = { deducidos: {}, base: null };
+  try {
+    let d0 = {}; try { d0 = JSON.parse(fs.readFileSync("data.json", "utf8")); } catch {}
+    const hoy = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+    ded = deducir({ base: d0.baseDeducir || null, ahora: clasif, jAhora: jsJ, retirados, hoy, previos: d0.deducidos || {} });
+    const n = Object.keys(ded.deducidos).length;
+    if (n) console.log(`Resultados deducidos de la clasificación (aún sin marcador en el calendario): ${n}`, ded.deducidos);
+  } catch (e) { console.error("No se pudieron deducir resultados:", e.message); }
   const data = {
     actualizado: new Date().toISOString(),
     fuente: "rffm.es",
-    jornadas: jornadas.map((j) => [j.j, j.fecha, j.partidos.map((p) => [p.local, p.visit, p.g, p.acta]), j.descansa]),
+    jornadas: jsJ,
+    deducidos: ded.deducidos,
+    baseDeducir: ded.base,
     goleadoras,
     detalles,
     anterior,
