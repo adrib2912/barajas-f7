@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "url": "https://www.rffm.es/api/seasons?",
+  "body": []
+ },
+ {
+  "url": "https://www.rffm.es/api/game-types?",
+  "body": []
+ },
+ {
+  "url": "https://www.rffm.es/api/competitions?temporada=22&tipojuego=2",
+  "body": []
+ },
+ {
+  "url": "https://www.rffm.es/api/groups?competicion=26738230",
+  "body": []
+ }
+]
