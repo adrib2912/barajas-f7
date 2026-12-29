@@ -1,4 +1,4 @@
 Modo rápido
 Fallo leyendo el calendario: page.waitForFunction: Timeout 60000ms exceeded.
 Goleadoras: 0 filas
-No se pudo leer la plantilla: page.goto: Timeout 60000ms exceeded.
+No se pudo leer la plantilla: page.waitForFunction: Timeout 40000ms exceeded.
