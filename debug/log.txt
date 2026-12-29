@@ -1,10 +1,4 @@
 Modo rápido
-Fallo leyendo el calendario: page.goto: Timeout 90000ms exceeded.
-Call log:
-  - navigating to "https://www.rffm.es/competicion/calendario?temporada=22&tipojuego=2&competicion=26738230&grupo=26738231", waiting until "domcontentloaded"
-
-No se pudieron leer las goleadoras: page.goto: Timeout 90000ms exceeded.
-Call log:
-  - navigating to "https://www.rffm.es/competicion/goleadores?temporada=22&tipojuego=2&competicion=26738230&grupo=26738231", waiting until "domcontentloaded"
-
+Fallo leyendo el calendario: page.waitForFunction: Timeout 60000ms exceeded.
+Goleadoras: 0 filas
 No se pudo leer la plantilla: page.goto: Timeout 60000ms exceeded.
